@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sst-fasstcat"
+dynamic = ["version"]
+description = "FASSTCAT - Gas dosing and temperature control system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "BSD (3-clause)"}
+authors = [
+    {name = "Charles Titus", email = "ctitus@bnl.gov"},
+]
+keywords = ["beamline", "fasscat", "gas-dosing", "temperature-control", "spectroscopy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "nbs-gui",
+    "ophyd",
+    "bluesky",
+    "qtpy",
+    "numpy",
+    "scipy",
+]
+
+[project.entry-points."nbs_gui.tabs"]
+sst-gui-fasstcat = "sst_fasstcat.qt.tabs.fasstcatTab:FasstcatTab"
+
+[project.entry-points."nbs_gui.plans"]
+sst-gui-fasstcat-segments = "sst_fasstcat.qt.plans.fasstcatSegments:FasstcatPlanWidget"
+
+[project.urls]
+Homepage = "https://github.com/NSLS-II-SST/sst-fasstcat"
+Repository = "https://github.com/NSLS-II-SST/sst-fasstcat"
+Bug Tracker = "https://github.com/NSLS-II-SST/sst-fasstcat/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"sst_fasstcat" = ["*.toml", "*.yaml", "*.yml", "*.json"]
+
+[tool.setuptools_scm]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    ".venv",
+    ".eggs",
+]
