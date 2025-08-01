@@ -3,7 +3,8 @@ Qt model for FASSTCAT gas control and temperature management.
 """
 
 # Import motor models from nbs-gui
-from nbs_gui.models.base import PVModel, EnumModel, PVModelRO
+from nbs_gui.models.base import PVModel, EnumModel, PVModelRO, BaseModel
+
 from .gasflow import GasFlowsTupleModel
 
 # Import view widgets
@@ -12,7 +13,7 @@ from ..views.eurotherm import EurothermControl, EurothermMonitor
 from ..views.pulses import PulseControl, PulseMonitor
 
 
-class EurothermModel:
+class EurothermModel(BaseModel):
     """
     Model for Eurotherm temperature control.
     """
@@ -20,21 +21,33 @@ class EurothermModel:
     default_controller = EurothermControl
     default_monitor = EurothermMonitor
 
-    def __init__(self, name, obj, group, **kwargs):
+    def __init__(self, name, obj, group, long_name, **kwargs):
+        super().__init__(name, obj, group, long_name, **kwargs)
         self.obj = obj
         # Create sub-models for each temperature component
         self.setpoint = PVModel(
-            name=f"{name}_setpoint", obj=obj.setpoint, group=group, long_name=f"{name} Temperature Setpoint"
+            name=f"{name}_setpoint",
+            obj=obj.setpoint,
+            group=group,
+            long_name=f"{name} Temperature Setpoint",
         )
 
-        self.rate = PVModel(name=f"{name}_rate", obj=obj.rate, group=group, long_name=f"{name} Temperature Rate")
+        self.rate = PVModel(
+            name=f"{name}_rate",
+            obj=obj.rate,
+            group=group,
+            long_name=f"{name} Temperature Rate",
+        )
 
         self.readback = PVModelRO(
-            name=f"{name}_readback", obj=obj.readback, group=group, long_name=f"{name} Temperature Readback"
+            name=f"{name}_readback",
+            obj=obj.readback,
+            group=group,
+            long_name=f"{name} Temperature Readback",
         )
 
 
-class PulseModel:
+class PulseModel(BaseModel):
     """
     Model for pulse control.
     """
@@ -43,21 +56,41 @@ class PulseModel:
     default_monitor = PulseMonitor
 
     def __init__(self, name, obj, group, long_name, **kwargs):
+        super().__init__(name, obj, group, long_name, **kwargs)
         self.obj = obj
         # Create sub-models for each pulse component
         self.line_select = EnumModel(
-            name=f"{name}_line_select", obj=obj.line_select, group=group, long_name=f"{name} Line Select"
+            name=f"{name}_line_select",
+            obj=obj.line_select,
+            group=group,
+            long_name=f"{name} Line Select",
         )
         self.line_mode = EnumModel(
-            name=f"{name}_line_mode", obj=obj.line_mode, group=group, long_name=f"{name} Line Mode"
+            name=f"{name}_line_mode",
+            obj=obj.line_mode,
+            group=group,
+            long_name=f"{name} Line Mode",
         )
 
-        self.count = PVModel(name=f"{name}_count", obj=obj.count, group=group, long_name=f"{name} Pulse Count")
+        self.count = PVModel(
+            name=f"{name}_count",
+            obj=obj.count,
+            group=group,
+            long_name=f"{name} Pulse Count",
+        )
 
-        self.time = PVModel(name=f"{name}_time", obj=obj.time, group=group, long_name=f"{name} Pulse Time")
+        self.time = PVModel(
+            name=f"{name}_time",
+            obj=obj.time,
+            group=group,
+            long_name=f"{name} Pulse Time",
+        )
 
         self.status = EnumModel(
-            name=f"{name}_status", obj=obj.status, group=group, long_name=f"{name} Pulse Status"
+            name=f"{name}_status",
+            obj=obj.status,
+            group=group,
+            long_name=f"{name} Pulse Status",
         )
 
 
@@ -81,14 +114,22 @@ class FasstcatModel:
 
         # Create component models
         self.eurotherm = EurothermModel(
-            name=f"{name}_eurotherm", obj=obj.eurotherm, group=group, long_name=f"{name} Eurotherm"
+            name=f"{name}_eurotherm",
+            obj=obj.eurotherm,
+            group=group,
+            long_name=f"{name} Eurotherm",
         )
 
-        self.pulse = PulseModel(name=f"{name}_pulse", obj=obj.pulse, group=group, long_name=f"{name} Pulse")
+        self.pulse = PulseModel(
+            name=f"{name}_pulse", obj=obj.pulse, group=group, long_name=f"{name} Pulse"
+        )
 
         # Create gas flows tuple model
         self.gas_flows = GasFlowsTupleModel(
-            name=f"{name}_gas_flows", obj=obj, group=group, long_name=f"{name} Gas Flows"
+            name=f"{name}_gas_flows",
+            obj=obj,
+            group=group,
+            long_name=f"{name} Gas Flows",
         )
 
         # Store gas names for reference

@@ -2,6 +2,7 @@
 FASSTCAT tab for gas control and temperature management.
 """
 
+print("Importing FasstcatDeviceTab")
 from qtpy.QtWidgets import QWidget, QVBoxLayout, QMessageBox, QTabWidget
 from nbs_gui.views.views import AutoControl
 from .planWidget import FasstcatPlanWidget
@@ -11,7 +12,7 @@ class FasstcatDeviceTab(QWidget):
     name = "Status"
 
     def __init__(self, model, parent=None):
-        print("Initializing FasstcatTab")
+        print("Initializing FasstcatDeviceTab")
         super().__init__(parent)
         self.model = model
         self.layout = QVBoxLayout(self)
@@ -57,6 +58,7 @@ class FasstcatPlanTab(QWidget):
     name = "Segment Editor"
 
     def __init__(self, model, parent=None):
+        print("Initializing FasstcatPlanTab")
         super().__init__(parent)
         self.model = model
         self.layout = QVBoxLayout(self)
@@ -70,6 +72,7 @@ class FasstcatTab(QWidget):
     name = "FASSTCAT"
 
     def __init__(self, model, parent=None):
+        print("Initializing FasstcatTab")
         super().__init__(parent)
         self.model = model
         self.layout = QVBoxLayout(self)

@@ -1,8 +1,10 @@
 from bluesky import plan_stubs as bps
 from nbs_bl.beamline import GLOBAL_BEAMLINE
 from nbs_bl.plans.plan_stubs import wait_for_signal_equals
+from nbs_bl.help import add_to_plan_list
 
 # Going to need ramp_segment, hold_segment, and pulse_segment
+@add_to_plan_list
 def fasstcat_segment(
     temp_sp,
     temp_rate,

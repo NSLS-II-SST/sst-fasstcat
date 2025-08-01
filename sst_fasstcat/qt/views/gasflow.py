@@ -14,6 +14,7 @@ from qtpy.QtGui import QFont
 
 from nbs_gui.views.motor_tuple import MotorTupleControl
 
+
 class GasFlowLineWidget(QWidget):
     """
     Compact widget for a single gas flow line (A or B):
@@ -177,10 +178,18 @@ class CustomGasFlowsWidget(QGroupBox):
         # Header row
         header_font = QFont()
         header_font.setBold(True)
-        grid.addWidget(self._header_label("Input", header_font), 0, 0, alignment=Qt.AlignCenter)
-        grid.addWidget(self._header_label("Gas", header_font), 0, 1, alignment=Qt.AlignCenter)
-        grid.addWidget(self._header_label("A Line", header_font), 0, 2, alignment=Qt.AlignCenter)
-        grid.addWidget(self._header_label("B Line", header_font), 0, 3, alignment=Qt.AlignCenter)
+        grid.addWidget(
+            self._header_label("Input", header_font), 0, 0, alignment=Qt.AlignCenter
+        )
+        grid.addWidget(
+            self._header_label("Gas", header_font), 0, 1, alignment=Qt.AlignCenter
+        )
+        grid.addWidget(
+            self._header_label("A Line", header_font), 0, 2, alignment=Qt.AlignCenter
+        )
+        grid.addWidget(
+            self._header_label("B Line", header_font), 0, 3, alignment=Qt.AlignCenter
+        )
 
         # Input rows
         for i, input_model in enumerate(self.model.get_input_line_models(), 1):
@@ -193,7 +202,9 @@ class CustomGasFlowsWidget(QGroupBox):
             gas_readback = QLabel(input_model.gas_name.value)
             gas_readback.setFixedWidth(80)
             gas_readback.setAlignment(Qt.AlignCenter)
-            input_model.gas_name.valueChanged.connect(lambda value, label=gas_readback: label.setText(value))
+            input_model.gas_name.valueChanged.connect(
+                lambda value, label=gas_readback: label.setText(value)
+            )
             gas_layout.addWidget(gas_readback)
 
             # Gas selection dropdown
@@ -201,7 +212,9 @@ class CustomGasFlowsWidget(QGroupBox):
             gas_combo.addItems(input_model.gas_selection.enum_strs)
             gas_combo.setCurrentText(input_model.gas_name.value or "")
             gas_combo.setMinimumContentsLength(6)
-            gas_combo.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            gas_combo.setSizeAdjustPolicy(
+                QComboBox.AdjustToMinimumContentsLengthWithIcon
+            )
             gas_combo.setFixedWidth(80)
             gas_combo.currentTextChanged.connect(
                 lambda text, im=input_model: self.on_gas_selection_changed(im, text)
@@ -313,7 +326,9 @@ class GasFlowsController(MotorTupleControl):
     """
 
     def __init__(self, model, parent_model=None, parent=None, **kwargs):
-        super().__init__(model=model, parent_model=parent_model, title=model.label, **kwargs)
+        super().__init__(
+            model=model, parent_model=parent_model, title=model.label, **kwargs
+        )
 
         # Add apply flows button at the bottom
         self.apply_flows_button = QPushButton("Apply All Flows")

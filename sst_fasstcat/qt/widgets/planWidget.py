@@ -1,3 +1,5 @@
+print("Importing FasstcatMeasurementPlansWidget")
+
 from qtpy.QtWidgets import (
     QWidget,
     QVBoxLayout,
@@ -24,7 +26,12 @@ from qtpy.QtWidgets import (
 from qtpy.QtCore import Qt, Slot, QPoint
 from bluesky_queueserver_api import BPlan
 from nbs_gui.plans.base import PlanWidgetBase, BasicPlanWidget
-from nbs_gui.plans.planParam import ParamGroup, SpinBoxParam, ComboBoxParam, ParamGroupBase
+from nbs_gui.plans.planParam import (
+    ParamGroup,
+    SpinBoxParam,
+    ComboBoxParam,
+    ParamGroupBase,
+)
 from nbs_gui.widgets.QtReQueueStaging import QtReQueueStaging
 from nbs_gui.models.QtReQueueStaging import QueueStagingModel
 from nbs_gui.widgets.planSubmission import PlanSubmissionBase
@@ -80,7 +87,9 @@ class MeasurementPlansDialog(QDialog):
         layout.addWidget(label)
 
         # Create and add the PlanSubmissionWidget
-        self.plan_submission_widget = FasstcatMeasurementPlansWidget(model, self.plan_queue, self)
+        self.plan_submission_widget = FasstcatMeasurementPlansWidget(
+            model, self.plan_queue, self
+        )
         layout.addWidget(self.plan_submission_widget)
 
         # Add dialog buttons
@@ -140,7 +149,9 @@ class SegmentDelegate(QStyledItemDelegate):
                 input_name = f"input_{line_num}"
 
                 # Get gas options for this input line
-                if hasattr(self.editor, "gas_group") and hasattr(self.editor.gas_group, "gas_combo_boxes"):
+                if hasattr(self.editor, "gas_group") and hasattr(
+                    self.editor.gas_group, "gas_combo_boxes"
+                ):
                     gas_combo = self.editor.gas_group.gas_combo_boxes.get(input_name)
                     if gas_combo:
                         options = gas_combo.options
@@ -381,7 +392,9 @@ class SegmentViewer(QTableWidget):
                 if m.group(2) == "Gas":
                     seg.kwargs.setdefault("gas_selections", {})[line] = value
                 elif m.group(2) in ("A", "B"):
-                    seg.kwargs.setdefault("gas_flows", {})[f"{line}_{m.group(2).lower()}"] = value
+                    seg.kwargs.setdefault("gas_flows", {})[
+                        f"{line}_{m.group(2).lower()}"
+                    ] = value
         elif key == "Pulse Count":
             seg.kwargs.setdefault("pulse_params", {})["count"] = value
         elif key == "Pulse Time":
@@ -434,6 +447,7 @@ class SegmentViewer(QTableWidget):
 
 class GasGroup(QWidget, ParamGroupBase):
     def __init__(self, parent=None):
+        print("Initializing GasGroup")
         super().__init__(parent=parent)
         self.gas_grid = QGridLayout()
         self.gas_grid.setContentsMargins(2, 2, 2, 2)
@@ -464,16 +478,23 @@ class GasGroup(QWidget, ParamGroupBase):
             enum_strs = input_model.gas_selection.enum_strs
         except Exception:
             enum_strs = []
-        gas_combo = ComboBoxParam(input_name, enum_strs, "", default=enum_strs[0] if enum_strs else None)
+        gas_combo = ComboBoxParam(
+            input_name, enum_strs, "", default=enum_strs[0] if enum_strs else None
+        )
         self.gas_combo_boxes[input_name] = gas_combo
         # A/B flows
-        a_box = SpinBoxParam(f"{input_name}_a", "", value_type=float, minimum=0, maximum=100, default=0.0)
-        b_box = SpinBoxParam(f"{input_name}_b", "", value_type=float, minimum=0, maximum=100, default=0.0)
+        a_box = SpinBoxParam(
+            f"{input_name}_a", "", value_type=float, minimum=0, maximum=100, default=0.0
+        )
+        b_box = SpinBoxParam(
+            f"{input_name}_b", "", value_type=float, minimum=0, maximum=100, default=0.0
+        )
         self.gas_a_boxes[input_name] = a_box
         self.gas_b_boxes[input_name] = b_box
         # Check if line is available/enabled
         enabled = (
-            getattr(input_model, "a_flow", None) is not None or getattr(input_model, "b_flow", None) is not None
+            getattr(input_model, "a_flow", None) is not None
+            or getattr(input_model, "b_flow", None) is not None
         )
         if not enabled:
             enable_box.setEnabled(False)
@@ -519,13 +540,28 @@ class FasstcatSegmentEditor(BasicPlanWidget):
     def _create_temperature_group(self):
         temp_group = ParamGroup(title="Temperature Segment")
         self.temp_sp_param = SpinBoxParam(
-            "temp_sp", "Setpoint (°C)", value_type=float, minimum=0, maximum=1200, default=25.0
+            "temp_sp",
+            "Setpoint (°C)",
+            value_type=float,
+            minimum=0,
+            maximum=1200,
+            default=25.0,
         )
         self.temp_rate_param = SpinBoxParam(
-            "temp_rate", "Ramp Rate (°C/min)", value_type=float, minimum=0.01, maximum=100, default=1.0
+            "temp_rate",
+            "Ramp Rate (°C/min)",
+            value_type=float,
+            minimum=0.01,
+            maximum=100,
+            default=1.0,
         )
         self.duration_param = SpinBoxParam(
-            "duration", "Duration (s)", value_type=float, minimum=1, maximum=36000, default=10.0
+            "duration",
+            "Duration (s)",
+            value_type=float,
+            minimum=1,
+            maximum=36000,
+            default=10.0,
         )
         temp_group.add_param(self.temp_sp_param)
         temp_group.add_param(self.temp_rate_param)
@@ -542,13 +578,22 @@ class FasstcatSegmentEditor(BasicPlanWidget):
 
     def _create_pulse_group(self):
         pulse_group = ParamGroup(title="Pulse Control (optional)")
-        self.pulse_mode_param = ComboBoxParam("pulse_mode", ["", "continuous", "pulses"], "Mode", default="")
-        self.line_select_param = ComboBoxParam("line_select", ["", "A", "B"], "Line", default="")
+        self.pulse_mode_param = ComboBoxParam(
+            "pulse_mode", ["", "continuous", "pulses"], "Mode", default=""
+        )
+        self.line_select_param = ComboBoxParam(
+            "line_select", ["", "A", "B"], "Line", default=""
+        )
         self.pulse_count_param = SpinBoxParam(
             "pulse_count", "Count", value_type=int, minimum=1, maximum=1000, default=1
         )
         self.pulse_time_param = SpinBoxParam(
-            "pulse_time", "Time (s)", value_type=float, minimum=0.01, maximum=100, default=1.0
+            "pulse_time",
+            "Time (s)",
+            value_type=float,
+            minimum=0.01,
+            maximum=100,
+            default=1.0,
         )
         pulse_group.add_param(self.pulse_mode_param)
         pulse_group.add_param(self.line_select_param)
@@ -690,7 +735,9 @@ class FasstcatPlanWidget(QWidget):
             # Get plans from staging and add them to the segment
             staged_plans = self.staging_model.staged_plans
             if staged_plans:
-                items[0].kwargs["measurement_plan_display"] = [plan["name"] for plan in staged_plans]
+                items[0].kwargs["measurement_plan_display"] = [
+                    plan["name"] for plan in staged_plans
+                ]
                 items[0].kwargs["staged_plans"] = copy.deepcopy(staged_plans)
 
             self.segments.append(items[0])
@@ -742,4 +789,6 @@ class FasstcatPlanWidget(QWidget):
                 self.editor.submit_plan(condition_plan)
         self.segments.clear()
         self.viewer.refresh()
-        QMessageBox.information(self, "Plan Submitted", "All FASSTCAT segments submitted.")
+        QMessageBox.information(
+            self, "Plan Submitted", "All FASSTCAT segments submitted."
+        )

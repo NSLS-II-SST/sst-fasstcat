@@ -34,18 +34,18 @@ dependencies = [
 ]
 
 [project.entry-points."nbs_gui.tabs"]
-sst-gui-fasstcat = "sst_fasstcat.qt.tabs.fasstcatTab:FasstcatTab"
+sst-gui-fasstcat = "sst_fasstcat.qt.widgets.fasstcatTab:FasstcatTab"
 
 [project.entry-points."nbs_gui.plans"]
-sst-gui-fasstcat-segments = "sst_fasstcat.qt.plans.fasstcatSegments:FasstcatPlanWidget"
+sst-gui-fasstcat-segments = "sst_fasstcat.qt.widgets.planWidget:FasstcatPlanWidget"
 
 [project.urls]
 Homepage = "https://github.com/NSLS-II-SST/sst-fasstcat"
 Repository = "https://github.com/NSLS-II-SST/sst-fasstcat"
-Bug Tracker = "https://github.com/NSLS-II-SST/sst-fasstcat/issues"
+"Bug Tracker" = "https://github.com/NSLS-II-SST/sst-fasstcat/issues"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
 
 [tool.setuptools.package-data]
 "sst_fasstcat" = ["*.toml", "*.yaml", "*.yml", "*.json"]
