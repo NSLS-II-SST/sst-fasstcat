@@ -1,7 +1,8 @@
 from bluesky import plan_stubs as bps
 from nbs_bl.beamline import GLOBAL_BEAMLINE
 from nbs_bl.plans.plan_stubs import wait_for_signal_equals
-from nbs_bl.help import add_to_plan_list
+from nbs_bl.help import add_to_plan_list, add_to_condition_list
+
 
 # Going to need ramp_segment, hold_segment, and pulse_segment
 @add_to_plan_list
@@ -73,7 +74,9 @@ def fasstcat_segment(
         yield from bps.abs_set(fasstcat.pulse.line_select, line_select)
     if pulse_params is not None:
         if "line_select" in pulse_params:
-            yield from bps.abs_set(fasstcat.pulse.line_select, pulse_params["line_select"])
+            yield from bps.abs_set(
+                fasstcat.pulse.line_select, pulse_params["line_select"]
+            )
         if "count" in pulse_params:
             yield from bps.abs_set(fasstcat.pulse.count, pulse_params["count"])
         if "time" in pulse_params:
@@ -93,6 +96,7 @@ def wait_for_fasstcat_segment():
     yield from wait_for_signal_equals(fasstcat.segment_status, "idle")
 
 
+@add_to_condition_list
 def is_fasstcat_running():
     fasstcat = GLOBAL_BEAMLINE["fasstcat"]
     reading = yield from bps.rd(fasstcat.segment_status)
